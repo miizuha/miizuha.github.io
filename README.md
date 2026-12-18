@@ -1,39 +1,40 @@
-# Chirpy Starter
+# miizuha.github.io
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+Portfolio và kho tài liệu của Nguyễn Hoàng Long (The Miz). Site dựng bằng Jekyll thuần, không dùng theme, và tự deploy lên GitHub Pages qua GitHub Actions mỗi khi push lên `main`.
 
-A minimal, ready-to-use template for creating a blog with the [**Chirpy**][chirpy] Jekyll theme. Get up and running in minutes with all critical files pre-configured.
+## Sửa nội dung ở đâu
 
-## Why This Starter Exists
+| Muốn sửa | File |
+|---|---|
+| Thông tin cá nhân, học vấn, thành tích, link mạng xã hội, nhãn dán, ô số liệu trang chủ | `_data/profile.yml` |
+| Tên site, dòng tagline, mô tả, menu, ảnh đại diện | `_config.yml` |
+| Thêm tài liệu môn mới | tạo file `_posts/YYYY-MM-DD-ma-mon.md` (copy một bài có sẵn làm mẫu) |
+| Màu sắc, font, giao diện | `assets/css/main.css` (bốn màu nhấn ở đầu file) |
 
-When installing Chirpy through [RubyGems.org][gem], Jekyll can only read a subset of theme files (`_data`, `_layouts`, `_includes`, `_sass`, `assets`) and limited `_config.yml` options from the gem. As a result, users cannot enjoy the full out-of-the-box experience that Chirpy offers.
+### Mẫu bài tài liệu
 
-To unlock all features, the following files must be present in your Jekyll site:
+```markdown
+---
+title: "Tên môn - UET.MÃMÔN"
+date: 2026-12-19 00:00:00 +0700
+description: "Bài giảng, bài tập, đề thi · 4 tín chỉ · TS. ..."
+tags: [Tên môn, UET.MÃMÔN]
+---
+Nội dung...
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+### Bài giảng
+👉 [Nhấn vào đây để truy cập bài giảng](https://drive.google.com/...)
 ```
 
-This starter bundles those files from the latest **Chirpy** release along with a [CD][CD] workflow, so you can start writing immediately.
+Một dòng chỉ chứa một link (kiểu "👉 [Nhấn vào đây...]") sẽ tự hiện thành nút bấm.
 
-## Usage
+### Ảnh đại diện
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+Đặt ảnh vào `assets/img/` (ví dụ `assets/img/avatar.jpg`), rồi trong `_config.yml` sửa `avatar: /assets/img/avatar.jpg`. Để trống thì site hiển thị chữ "ML".
 
-## Contributing
+## Chạy thử trên máy
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
-
-## License
-
-This work is published under [MIT][mit] License.
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+```bash
+bundle install
+bundle exec jekyll serve
+```

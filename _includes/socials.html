@@ -1,0 +1,9 @@
+{%- assign c = site.data.profile.contact -%}
+<ul class="socials{% if include.labels %} socials-labeled{% endif %}">
+  {%- if c.email %}<li><a href="mailto:{{ c.email }}" aria-label="Email">{% include icon.html name="mail" %}{% if include.labels %}<span>Email</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.github %}<li><a href="{{ c.github }}" aria-label="GitHub">{% include icon.html name="github" %}{% if include.labels %}<span>GitHub</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.linkedin %}<li><a href="{{ c.linkedin }}" aria-label="LinkedIn">{% include icon.html name="linkedin" %}{% if include.labels %}<span>LinkedIn</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.facebook %}<li><a href="{{ c.facebook }}" aria-label="Facebook">{% include icon.html name="facebook" %}{% if include.labels %}<span>Facebook</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.instagram %}<li><a href="{{ c.instagram }}" aria-label="Instagram">{% include icon.html name="instagram" %}{% if include.labels %}<span>Instagram</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.threads %}<li><a href="{{ c.threads }}" aria-label="Threads">{% include icon.html name="threads" %}{% if include.labels %}<span>Threads</span>{% endif %}</a></li>{% endif -%}
+</ul>

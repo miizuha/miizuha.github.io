@@ -1,0 +1,8 @@
+<div class="avatar">
+  <span class="avatar-ring" aria-hidden="true"></span>
+  {%- if site.avatar and site.avatar != "" %}
+  <img src="{{ site.avatar | relative_url }}" alt="Ảnh đại diện của {{ site.data.profile.name }}" width="180" height="180">
+  {%- else %}
+  <span class="avatar-initials" role="img" aria-label="{{ site.data.profile.name }}">{{ site.data.profile.initials }}</span>
+  {%- endif %}
+</div>

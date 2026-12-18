@@ -1,0 +1,13 @@
+{%- assign p = include.post -%}
+{%- assign parts = p.title | split: " - " -%}
+<article class="course-card c{{ include.color | default: 0 }}" data-tags="{{ p.tags | join: '|' | escape }}">
+  <a href="{{ p.url | relative_url }}" class="course-link">
+    <span class="course-code">{{ parts.last }}</span>
+    <h3>{{ parts.first }}</h3>
+    <p>{{ p.description | default: p.excerpt | strip_html | strip_newlines | truncate: 120 }}</p>
+    <span class="course-meta">
+      <span>{% include icon.html name="calendar" %}{{ p.date | date: "%d/%m/%Y" }}</span>
+      <span class="course-go">Xem tài liệu {% include icon.html name="arrow-right" %}</span>
+    </span>
+  </a>
+</article>

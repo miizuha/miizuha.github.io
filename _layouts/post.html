@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{%- assign parts = page.title | split: " - " -%}
+<article class="wrap post">
+  <a class="back" href="{{ '/tai-lieu/' | relative_url }}">{% include icon.html name="arrow-left" %} Tất cả tài liệu</a>
+  <header class="post-head">
+    {%- if parts.size > 1 %}<p class="course-code big">{{ parts.last }}</p>{% endif %}
+    <h1 class="page-title">{{ parts.first }}</h1>
+    <p class="post-meta">
+      <span>{% include icon.html name="calendar" %}{{ page.date | date: "%d/%m/%Y" }}</span>
+      {%- for t in page.tags %}
+      <span class="chip c{{ forloop.index0 | modulo: 4 }}">{{ t }}</span>
+      {%- endfor %}
+    </p>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
+
+{%- assign others = site.posts | where_exp: "p", "p.url != page.url" -%}
+{%- if others.size > 0 %}
+<section class="wrap section">
+  <header class="section-head">
+    <span class="section-no">{% include icon.html name="book-open" %}</span>
+    <h2>Môn khác</h2>
+  </header>
+  <div class="course-grid">
+    {%- for post in others limit: 3 %}
+    {% include course-card.html post=post color=forloop.index %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}

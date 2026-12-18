@@ -1,0 +1,86 @@
+# ------------------------------------------------------------
+#  Toàn bộ nội dung trang chủ và trang Portfolio lấy từ file này.
+#  Muốn thêm/sửa thông tin thì chỉ cần sửa ở đây.
+#  Trong các dòng mô tả có thể dùng **in đậm** và *in nghiêng* (Markdown).
+# ------------------------------------------------------------
+
+name: Nguyễn Hoàng Long
+nickname: Mizu / Miz / The Miz
+initials: ML
+
+# Đoạn giới thiệu ở trang chủ (mỗi gạch đầu dòng là một đoạn)
+intro:
+  - Mình là Long (hay Miz), sinh viên ngành **Khoa học Dữ liệu** tại Viện Trí tuệ Nhân tạo, Trường Đại học Công nghệ - ĐHQGHN.
+  - Mình từng học chuyên Tin ở THPT chuyên Lam Sơn. Site này là nơi mình ghi lại hành trình học tập và chia sẻ tài liệu các môn đã học.
+
+# Thẻ "đang quan tâm" ở trang chủ
+interests:
+  - Khoa học dữ liệu
+  - Trí tuệ nhân tạo
+  - Toán ứng dụng
+  - Lập trình thi đấu
+
+contact:
+  email: miznguyen7112@gmail.com
+  github: https://github.com/miizuha
+  linkedin: https://www.linkedin.com/in/miznguyen7112
+  facebook: https://www.facebook.com/miznguyen7112
+  instagram: https://www.instagram.com/miznguyen7112/
+  threads: https://www.threads.com/miznguyen7112/
+
+personal:
+  - label: Họ và tên
+    value: Nguyễn Hoàng Long
+  - label: Biệt danh
+    value: Mizu / Miz / The Miz
+  - label: Sinh nhật
+    value: 02/11/2007
+  - label: Địa chỉ
+    value: SN 01, ngõ 04, đường 03, thôn Hà Đồ, xã Hoằng Lộc, tỉnh Thanh Hóa
+
+education:
+  - period: 2025 - nay
+    school: Trường Đại học Công nghệ - ĐHQGHN
+    url: https://uet.vnu.edu.vn
+    detail: Ngành Khoa học Dữ liệu, Viện Trí tuệ Nhân tạo
+  - period: 2022 - 2025
+    school: THPT chuyên Lam Sơn
+    detail: Lớp chuyên Tin, phường Hạc Thành, tỉnh Thanh Hóa
+  - period: 2018 - 2022
+    school: THCS Nhữ Bá Sỹ
+    detail: Xã Hoằng Hóa, tỉnh Thanh Hóa
+
+languages:
+  - name: Tiếng Anh
+    detail: Aptis ESOL **147** - B2 *(50/50 Reading)*
+
+# Thành tích đại học: thêm vào đây theo cùng mẫu với phần phổ thông.
+# Để trống ([]) thì trang sẽ ghi "Đang cập nhật".
+achievements_university: []
+
+achievements_school:
+  - year: "2025"
+    text: Đạt **77.21** điểm TSA *(38/40 Toán)*, **117** điểm HSA *(42 định lượng, 40 định tính, 35 khoa học tổ hợp Q08)*, **25.5** điểm THPT khối X06 *(9.25 Toán, 7 Lý, 9.25 Tin)*
+  - year: "2024"
+    text: Giải nhì HSG môn Tin học cấp THPT tỉnh Thanh Hóa
+  - year: "2022"
+    text: Xếp thứ 4 chuyên Tin trong kỳ thi tuyển sinh THPT chuyên Lam Sơn với **41.9** điểm *(9.5 Toán, 8 Văn, 7.4 Anh, 8.5 chuyên)*
+  - year: "2021"
+    text: Giải nhì HSG môn Toán cấp THCS tỉnh Thanh Hóa
+
+# Nhãn dán trang trí quanh ảnh đại diện (tối đa 3)
+stickers:
+  - Data Science ✦
+  - UET · VNU
+  - Chuyên Tin 💻
+
+# 4 ô số liệu ở mục "Thành tích nổi bật" trên trang chủ
+highlights:
+  - value: Giải nhì
+    label: HSG Tin học cấp tỉnh 2024
+  - value: Top 4
+    label: Tuyển sinh chuyên Tin Lam Sơn 2022
+  - value: "117"
+    label: Điểm thi HSA 2025
+  - value: B2
+    label: Aptis ESOL 147, Reading 50/50

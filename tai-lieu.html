@@ -1,0 +1,26 @@
+---
+layout: default
+title: Tài liệu
+permalink: /tai-lieu/
+description: Bài giảng, bài tập và đề thi các môn học tại Trường Đại học Công nghệ - ĐHQGHN.
+---
+<section class="wrap page-hero">
+  <p class="eyebrow reveal">Kho tài liệu</p>
+  <h1 class="page-title reveal">Tài liệu môn học <span class="wave">📚</span></h1>
+  <p class="page-lead reveal">Bài giảng, bài tập và đề thi mình gom lại trong quá trình học ở UET. Dùng thoải mái, nhớ học chăm nha!</p>
+</section>
+
+<section class="wrap section">
+  <div class="toolbar reveal">
+    <label class="search">
+      {% include icon.html name="search" %}
+      <input type="search" id="course-search" placeholder="Tìm môn, mã môn..." aria-label="Tìm tài liệu">
+    </label>
+  </div>
+  <div class="course-grid" id="course-list">
+    {%- for post in site.posts %}
+    <div class="reveal" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase | escape }}">{% include course-card.html post=post color=forloop.index0 %}</div>
+    {%- endfor %}
+  </div>
+  <p class="empty" id="no-result" hidden>Không tìm thấy môn nào khớp 🥲</p>
+</section>
