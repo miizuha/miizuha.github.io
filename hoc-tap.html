@@ -7,9 +7,9 @@ description: Lý lịch học tập của Nguyễn Hoàng Long phục vụ công
 {%- assign p = site.data.profile -%}
 {%- assign t = p.tutoring -%}
 <section class="wrap page-hero">
-  <p class="eyebrow reveal">Học tập phổ thông</p>
   <h1 class="page-title reveal">Lý lịch học tập phổ thông</h1>
   <p class="page-lead reveal">Quá trình học tập, thành tích và kết quả các kỳ thi, dành cho phụ huynh và học sinh đang tìm gia sư.</p>
+  {% include page-toc.html items="thanh-tich:Thành tích|ket-qua-thi:Kết quả thi|hoc-van:Học vấn|mon-day:Môn nhận dạy|kinh-nghiem:Kinh nghiệm" %}
 </section>
 
 <section class="wrap section">
@@ -26,7 +26,31 @@ description: Lý lịch học tập của Nguyễn Hoàng Long phục vụ công
 </section>
 
 <section class="wrap section">
-  {% include section-head.html icon="book-open" title="Môn nhận dạy" %}
+  {% include section-head.html id="thanh-tich" icon="trophy" title="Thành tích học sinh giỏi" %}
+  {% include awards.html items=p.awards_school %}
+</section>
+
+<section class="wrap section">
+  {% include section-head.html id="ket-qua-thi" icon="file-text" title="Kết quả các kỳ thi" %}
+  <div class="table-card reveal">
+    <table class="data-table stack">
+      <thead><tr><th>Năm</th><th>Kỳ thi</th><th class="num">Điểm</th><th>Điểm thành phần</th></tr></thead>
+      <tbody>
+        {%- for x in p.tests %}
+        <tr><td class="nowrap" data-label="Năm">{{ x.year }}</td><td class="cell-title" data-label="Kỳ thi">{{ x.name }}</td><td class="num" data-label="Điểm"><strong>{{ x.score }}</strong></td><td data-label="Thành phần">{{ x.detail }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section">
+  {% include section-head.html id="hoc-van" icon="graduation-cap" title="Học vấn" %}
+  {% include education.html page="hoc-tap" %}
+</section>
+
+<section class="wrap section">
+  {% include section-head.html id="mon-day" icon="book-open" title="Môn nhận dạy" %}
   {%- if t.subjects and t.subjects.size > 0 %}
   <ul class="chips reveal">
     {%- for s in t.subjects %}<li class="chip c{{ forloop.index0 | modulo: 4 }}">{{ s }}</li>{% endfor %}
@@ -42,31 +66,7 @@ description: Lý lịch học tập của Nguyễn Hoàng Long phục vụ công
 </section>
 
 <section class="wrap section">
-  {% include section-head.html icon="trophy" title="Thành tích học sinh giỏi" %}
-  {% include awards.html items=p.awards_school %}
-</section>
-
-<section class="wrap section">
-  {% include section-head.html icon="file-text" title="Kết quả các kỳ thi" %}
-  <div class="table-card reveal">
-    <table class="data-table">
-      <thead><tr><th>Năm</th><th>Kỳ thi</th><th class="num">Điểm</th><th>Điểm thành phần</th></tr></thead>
-      <tbody>
-        {%- for x in p.tests %}
-        <tr><td class="nowrap">{{ x.year }}</td><td>{{ x.name }}</td><td class="num"><strong>{{ x.score }}</strong></td><td>{{ x.detail }}</td></tr>
-        {%- endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="wrap section">
-  {% include section-head.html icon="graduation-cap" title="Học vấn" %}
-  {% include education.html page="hoc-tap" %}
-</section>
-
-<section class="wrap section">
-  {% include section-head.html icon="user" title="Kinh nghiệm gia sư" %}
+  {% include section-head.html id="kinh-nghiem" icon="user" title="Kinh nghiệm gia sư" %}
   {%- assign tutor_exp = p.experience | where: "type", "gia-su" -%}
   {% include experience.html items=tutor_exp %}
 </section>

@@ -1,0 +1,11 @@
+{%- comment -%} Mục lục trang. Dùng: {% include page-toc.html items="id:Nhãn|id2:Nhãn 2" %} {%- endcomment -%}
+<nav class="page-toc reveal" aria-label="Mục lục trang">
+  <span class="page-toc-label">Mục lục</span>
+  <ul>
+    {%- assign entries = include.items | split: "|" -%}
+    {%- for e in entries -%}
+    {%- assign kv = e | split: ":" -%}
+    <li><a class="chip c{{ forloop.index0 | modulo: 4 }}" href="#{{ kv[0] }}">{{ kv[1] }}</a></li>
+    {%- endfor -%}
+  </ul>
+</nav>

@@ -5,10 +5,10 @@ title: Giới thiệu
 {%- assign p = site.data.profile -%}
 <section class="hero wrap">
   <div class="hero-text">
-    <p class="eyebrow reveal">{{ p.position }}</p>
     <h1 class="hero-name reveal">
       <span class="hl">{{ p.name }}</span>
     </h1>
+    <p class="hero-role reveal">{{ p.position }}</p>
     <p class="hero-tagline reveal">{{ p.affiliation.last.name }}</p>
     <div class="hero-intro reveal">
       {%- for para in p.bio %}
@@ -26,17 +26,17 @@ title: Giới thiệu
 </section>
 
 <section class="wrap section">
-  {% include section-head.html no="01" title="Học vấn" %}
+  {% include section-head.html icon="graduation-cap" title="Học vấn" %}
   {% include education.html no_detail=true %}
 </section>
 
 <section class="wrap section">
-  {% include section-head.html no="02" title="Kinh nghiệm" %}
+  {% include section-head.html icon="file-text" title="Kinh nghiệm" %}
   {% include experience.html items=p.experience %}
 </section>
 
 <section class="wrap section">
-  {% include section-head.html no="03" title="Xem thêm" %}
+  {% include section-head.html icon="arrow-up-right" title="Xem thêm" %}
   <div class="course-grid">
     {%- for item in site.nav offset: 1 %}
     <div class="reveal">

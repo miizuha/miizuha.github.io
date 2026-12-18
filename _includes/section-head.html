@@ -1,4 +1,4 @@
-<header class="section-head reveal">
-  <span class="section-no">{% if include.icon %}{% include icon.html name=include.icon %}{% else %}{{ include.no }}{% endif %}</span>
+<header class="section-head reveal"{% if include.id %} id="{{ include.id }}"{% endif %}>
+  <span class="section-no">{% include icon.html name=include.icon %}</span>
   <h2>{{ include.title }}</h2>
 </header>
