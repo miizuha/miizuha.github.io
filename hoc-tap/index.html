@@ -1,0 +1,27 @@
+---
+layout: default
+title: Học tập
+permalink: /hoc-tap/
+description: Quá trình học tập của Nguyễn Hoàng Long ở bậc phổ thông và đại học.
+---
+<section class="wrap page-hero">
+  <h1 class="page-title reveal">Học tập</h1>
+  <p class="page-lead reveal">Chọn bậc học bạn muốn xem.</p>
+</section>
+
+<section class="wrap section">
+  <div class="course-grid">
+    {%- for t in site.study_pages %}
+    <div class="reveal">
+      <article class="course-card c{{ forloop.index0 | modulo: 4 }}">
+        <a href="{{ t.url | relative_url }}" class="course-link">
+          <span class="course-code">{{ t.audience }}</span>
+          <h3>{{ t.full_title }}</h3>
+          <p>{{ t.summary }}</p>
+          <span class="course-meta"><span></span><span class="course-go">Xem {% include icon.html name="arrow-right" %}</span></span>
+        </a>
+      </article>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

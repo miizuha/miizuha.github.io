@@ -9,9 +9,18 @@
   {%- if e.only and e.only != include.page %}{% continue %}{% endif %}
   <li class="timeline-item reveal c{{ i | modulo: 4 }}">
     <span class="timeline-period">{{ e.period }}</span>
-    <div class="timeline-card">
-      <h3>{% if e.url %}<a href="{{ e.url }}">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}</h3>
-      <p>{{ e.degree }}{% if e.detail and include.no_detail != true %} · {{ e.detail }}{% endif %}</p>
+    <div class="timeline-card has-logo">
+      <span class="school-logo{% if e.logo and e.logo != "" %} has-img{% endif %}" aria-hidden="true">
+        {%- if e.logo and e.logo != "" -%}
+        <img src="{{ e.logo | relative_url }}" alt="" loading="lazy" decoding="async">
+        {%- else -%}{%- assign ab = e.short | default: "" -%}{%- if ab == "" -%}{%- assign ab = e.school | slice: 0, 2 -%}{%- endif -%}{{ ab }}{%- endif -%}
+      </span>
+      <div class="school-text">
+        <h3>{% if e.url %}<a href="{{ e.url }}">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}</h3>
+        {%- if e.degree or e.detail %}
+        <p>{{ e.degree }}{% if e.degree and e.detail and include.no_detail != true %} · {% endif %}{% if include.no_detail != true %}{{ e.detail }}{% endif %}</p>
+        {%- endif %}
+      </div>
     </div>
   </li>
   {%- assign i = i | plus: 1 -%}

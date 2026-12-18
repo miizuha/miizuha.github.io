@@ -17,19 +17,17 @@ affiliation:
 
 # Đoạn giới thiệu (mỗi gạch đầu dòng là một đoạn)
 bio:
-  - Tôi là sinh viên ngành **Khoa học Dữ liệu** tại Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (khóa 2025). Trước đó, tôi theo học lớp chuyên Tin tại Trường THPT chuyên Lam Sơn, Thanh Hóa, giai đoạn 2022–2025.
-  - Trang này gồm lý lịch học tập, lý lịch học tập – nghiên cứu và tài liệu các học phần tôi đã học.
+  - Đang cập nhật.
 
 # Nhãn trang trí quanh ảnh đại diện (tối đa 3)
 stickers:
   - Data Science ✦
   - UET · VNU
-  - Chuyên Tin
 
 # Mạng xã hội: xóa dòng nào thì biểu tượng đó ẩn đi.
 contact:
   email: miznguyen7112@gmail.com
-  # phone: "0xxx xxx xxx"   # bỏ dấu # nếu muốn hiện số điện thoại ở trang Lý lịch học tập
+  # phone: "0xxx xxx xxx"   # bỏ dấu # nếu muốn hiện số điện thoại ở trang Học tập phổ thông
   github: https://github.com/miizuha
   linkedin: https://www.linkedin.com/in/miznguyen7112
   facebook: https://www.facebook.com/miznguyen7112
@@ -38,18 +36,27 @@ contact:
   # orcid: https://orcid.org/0000-0000-0000-0000
   # scholar: https://scholar.google.com/citations?user=...
 
+# Địa chỉ hiện ở trang Học tập phổ thông
+address: Phường Cầu Giấy, TP. Hà Nội
+
+# logo: đường dẫn ảnh logo trường, ví dụ /assets/img/logos/uet.png. Để trống thì hiện chữ viết tắt (short).
 education:
   - period: 2025 – nay
     degree: Cử nhân Khoa học Dữ liệu
     school: Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội
+    short: UET
+    logo: /assets/img/logos/uet.png
     url: https://uet.vnu.edu.vn
   - period: 2022 – 2025
-    degree: Lớp chuyên Tin
-    school: Trường THPT chuyên Lam Sơn, Thanh Hóa
-  # only: hoc-tap  -> mục này chỉ hiện ở trang Lý lịch học tập phổ thông
+    degree: Lớp chuyên Tin học
+    school: THPT chuyên Lam Sơn, Thanh Hóa
+    short: LS
+    logo: /assets/img/logos/lam-son.png
+  # only: hoc-tap  -> mục này chỉ hiện ở trang Học tập phổ thông
   - period: 2018 – 2022
-    degree: Trung học cơ sở
-    school: Trường THCS Nhữ Bá Sỹ, Hoằng Hóa, Thanh Hóa
+    school: THCS Nhữ Bá Sỹ - Hoằng Hóa, Thanh Hóa
+    short: NBS
+    logo: /assets/img/logos/nhu-ba-sy.png
     only: hoc-tap
 
 # Kinh nghiệm (làm việc, gia sư, trợ giảng, thực tập...). Mẫu:
@@ -57,57 +64,52 @@ education:
 #    title: Gia sư môn Toán lớp 9
 #    org: Hà Nội
 #    detail: Ôn thi vào lớp 10
-#    type: gia-su      # ghi type: gia-su thì mục này hiện thêm ở trang Lý lịch học tập
+#    type: gia-su      # ghi type: gia-su thì mục này hiện thêm ở trang Học tập phổ thông
 experience: []
 
 languages:
+  # flag: mã cờ hiện thay cho tên ngôn ngữ (gb = Anh)
   - name: Tiếng Anh
-    detail: Aptis ESOL, tổng điểm **147**, trình độ **B2** (CEFR)
+    flag: gb
+    detail: Aptis ESOL **147**, trình độ **B2** (CEFR)
 
-# ============ Trang Lý lịch học tập (gia sư) ============
+# ============ Trang Học tập phổ thông (gia sư) ============
 
-tutoring:
-  # Môn và cấp học nhận dạy. Mẫu: - Toán THCS, ôn thi vào lớp 10
-  subjects: []
-  # Hình thức (trực tiếp / trực tuyến), khu vực. Mẫu: - Trực tuyến hoặc trực tiếp tại Cầu Giấy, Hà Nội
-  format: []
-
+# Thành tích: name là tên kỳ thi (chữ đậm), result là kết quả (chữ nhỏ bên dưới)
 awards_school:
   - year: "2024"
-    text: "**Giải Nhì**, Kỳ thi chọn học sinh giỏi cấp tỉnh môn Tin học bậc THPT, tỉnh Thanh Hóa"
+    name: Kỳ thi chọn học sinh giỏi cấp tỉnh môn Tin học bậc THPT, tỉnh Thanh Hóa
+    result: Giải Nhì
   - year: "2022"
-    text: "**Xếp thứ 4** kỳ thi tuyển sinh lớp chuyên Tin, Trường THPT chuyên Lam Sơn"
+    name: Kỳ thi tuyển sinh lớp chuyên Tin học, THPT chuyên Lam Sơn
+    result: Xếp thứ 3/36
   - year: "2021"
-    text: "**Giải Nhì**, Kỳ thi chọn học sinh giỏi cấp tỉnh môn Toán bậc THCS, tỉnh Thanh Hóa"
+    name: Kỳ thi chọn học sinh giỏi cấp tỉnh môn Toán bậc THCS, tỉnh Thanh Hóa
+    result: Giải Nhì
 
 tests:
   - year: "2025"
     name: Đánh giá tư duy (TSA), Đại học Bách khoa Hà Nội
-    score: "77,21 / 100"
-    detail: Tư duy Toán học 38/40
+    score: "77.21"
+    detail: Toán học 38/40
   - year: "2025"
     name: Đánh giá năng lực (HSA), Đại học Quốc gia Hà Nội
-    score: "117 / 150"
+    score: "117"
     detail: Tư duy định lượng 42, Tư duy định tính 40, Khoa học 35
   - year: "2025"
     name: Tốt nghiệp THPT, tổ hợp X06 (Toán, Vật lý, Tin học)
-    score: "25,5 / 30"
-    detail: Toán 9,25; Vật lý 7,0; Tin học 9,25
+    score: "25.5"
+    detail: Toán 9.25; Vật lý 7.0; Tin học 9.25
   - year: "2022"
-    name: Tuyển sinh lớp 10 chuyên Tin, THPT chuyên Lam Sơn
-    score: "41,9"
-    detail: Toán 9,5; Ngữ văn 8,0; Tiếng Anh 7,4; Tin học (chuyên, hệ số 2) 8,5
+    name: Tuyển sinh lớp 10 chuyên Tin học, THPT chuyên Lam Sơn
+    score: "41.9"
+    detail: Toán 9.5; Ngữ văn 8.0; Tiếng Anh 7.4; Tin học (chuyên, hệ số 2) 8.5
 
-# ============ Trang Học tập – Nghiên cứu (lab, thực tập) ============
+# ============ Trang Học tập đại học (lab, thực tập) ============
 
-interests:
-  - Khoa học dữ liệu
-  - Trí tuệ nhân tạo
-  - Toán ứng dụng
-  - Thuật toán và lập trình thi đấu
 
 research:
-  # Điểm trung bình tích lũy, ví dụ "3,60 / 4,00". Để trống thì không hiện.
+  # Điểm trung bình tích lũy, ví dụ "3.60 / 4.00". Để trống thì không hiện.
   gpa: ""
   # Kinh nghiệm nghiên cứu, thực tập. Cùng mẫu với experience ở trên.
   experience: []
@@ -124,5 +126,5 @@ research:
   # Công bố khoa học, mỗi dòng một trích dẫn theo APA.
   publications: []
 
-# Thành tích bậc đại học (hiện ở mục Thành tích, trang Học tập – Nghiên cứu)
+# Thành tích bậc đại học (hiện ở mục Thành tích, trang Học tập đại học)
 awards_university: []

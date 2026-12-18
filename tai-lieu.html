@@ -1,27 +1,34 @@
 ---
 layout: default
-title: Học phần
+title: Tài liệu học phần
 permalink: /tai-lieu/
-description: Bài giảng, bài tập, đề thi và giáo trình tham khảo của các học phần tại Trường Đại học Công nghệ, ĐHQGHN.
+description: Bài giảng, bài tập, đề thi và giáo trình của các học phần ở Trường Đại học Công nghệ, ĐHQGHN, xếp theo học kỳ.
 ---
 <section class="wrap page-hero">
   <h1 class="page-title reveal">Tài liệu học phần</h1>
-  <p class="page-lead reveal">Bài giảng, bài tập, đề thi và giáo trình tham khảo của các học phần tôi đã học tại Trường Đại học Công nghệ, ĐHQGHN.</p>
+  <p class="page-lead reveal">Bài giảng, bài tập, đề thi và giáo trình của các học phần mình đã học ở Trường Đại học Công nghệ, ĐHQGHN.</p>
 </section>
 
 <section class="wrap section">
-  <div class="toolbar reveal">
-    <label class="search">
-      {% include icon.html name="search" %}
-      <input type="search" id="course-search" placeholder="Tìm theo tên, mã học phần, giảng viên..." aria-label="Tìm học phần">
-    </label>
-  </div>
-  <div class="course-grid" id="course-list">
-    {%- for post in site.posts %}
-    <div class="reveal" data-search="{{ post.title | downcase | escape }} {{ post.code | downcase | escape }} {{ post.instructor | downcase | escape }}">{% include course-card.html post=post color=forloop.index0 %}</div>
+  {%- assign groups = site.posts | group_by: "semester" | sort: "name" %}
+  <div class="course-grid semester-grid">
+    {%- for g in groups %}
+    {%- assign hk = g.name | default: "khác" %}
+    <div class="reveal">
+      <article class="course-card semester-card c{{ forloop.index0 | modulo: 4 }}">
+        <a href="{{ '/tai-lieu/hoc-ky-' | append: g.name | append: '/' | relative_url }}" class="course-link">
+          <span class="course-code">{{ g.items.size }} học phần</span>
+          <h3>Học kỳ {{ g.name }}</h3>
+          <ul class="semester-courses">
+            {%- assign items = g.items | sort: "code" %}
+            {%- for post in items %}<li><span class="mono">{{ post.code }}</span> {{ post.title }}</li>{% endfor %}
+          </ul>
+          <span class="course-meta"><span></span><span class="course-go">Xem {% include icon.html name="arrow-right" %}</span></span>
+        </a>
+      </article>
+    </div>
     {%- endfor %}
   </div>
-  <p class="empty" id="no-result" hidden>Không có học phần nào khớp.</p>
 </section>
 
 <section class="wrap section">

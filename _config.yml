@@ -5,12 +5,15 @@
 
 title: Nguyễn Hoàng Long
 author: Nguyễn Hoàng Long
+# Tên ngắn hiện ở góc trái thanh menu (biệt danh)
+brand: Miz
+
 # Dòng phụ dưới tên ở trang chủ
 tagline: Sinh viên Khoa học Dữ liệu, Trường Đại học Công nghệ, ĐHQGHN
 # Mô tả dùng cho SEO và khi chia sẻ link
 description: >-
   Trang cá nhân của Nguyễn Hoàng Long, sinh viên ngành Khoa học Dữ liệu,
-  Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội: lý lịch học tập và tài liệu học phần.
+  Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội: quá trình học tập và tài liệu học phần.
 
 lang: vi
 timezone: Asia/Ho_Chi_Minh
@@ -20,28 +23,36 @@ baseurl: ""
 
 # Ảnh đại diện: đặt file vào assets/img/ rồi ghi đường dẫn, ví dụ /assets/img/avatar.jpg
 # Để trống thì trang hiển thị chữ cái viết tắt.
-avatar: ""
+avatar: /assets/img/avatar.jpg
 
 # Menu trên cùng
-#  title: chữ trên menu; full_title, audience, summary: thẻ "Xem thêm" ở trang chủ
+#  title: chữ trên menu; mục nào có audience, summary thì có thẻ ở phần "Xem thêm" trang chủ
 nav:
   - title: Giới thiệu
     url: /
-  - title: Học tập phổ thông
-    full_title: Lý lịch học tập phổ thông
+  - title: Học tập
+    full_title: Học tập
     url: /hoc-tap/
-    audience: Dành cho phụ huynh, học sinh
-    summary: Thành tích học sinh giỏi, kết quả các kỳ thi và môn nhận dạy, phục vụ công việc gia sư.
-  - title: Nghiên cứu
-    full_title: Lý lịch học tập – nghiên cứu
-    url: /nghien-cuu/
-    audience: Dành cho lab, nhà tuyển dụng
-    summary: Lĩnh vực quan tâm, kinh nghiệm, dự án, kỹ năng và thành tích, phục vụ ứng tuyển lab và thực tập.
   - title: Tài liệu
     full_title: Tài liệu học phần
     url: /tai-lieu/
     audience: Dành cho sinh viên
-    summary: Bài giảng, bài tập, đề thi và giáo trình tham khảo các học phần tại Trường Đại học Công nghệ.
+    summary: Bài giảng, bài tập, đề thi và giáo trình của các học phần mình đã học ở Trường Đại học Công nghệ.
+
+# Hai trang con của mục Học tập (thanh chuyển trang và thẻ ở trang chủ)
+study_pages:
+  - id: pho-thong
+    title: Phổ thông
+    full_title: Học tập phổ thông
+    url: /hoc-tap/pho-thong/
+    audience: Dành cho phụ huynh, học sinh
+    summary: Thành tích học sinh giỏi và điểm các kỳ thi, dùng khi nhận gia sư.
+  - id: dai-hoc
+    title: Đại học
+    full_title: Học tập đại học
+    url: /hoc-tap/dai-hoc/
+    audience: Dành cho lab, nhà tuyển dụng
+    summary: Học vấn, ngoại ngữ, kinh nghiệm, dự án và kỹ năng, dùng khi ứng tuyển lab và thực tập.
 
 permalink: /posts/:title/
 

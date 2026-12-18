@@ -1,0 +1,58 @@
+---
+layout: default
+title: Học tập phổ thông
+permalink: /hoc-tap/pho-thong/
+description: Học tập phổ thông của Nguyễn Hoàng Long, gồm các trường đã học, thành tích học sinh giỏi và điểm các kỳ thi.
+---
+{%- assign p = site.data.profile -%}
+<section class="wrap page-hero">
+  {% include study-tabs.html current="pho-thong" %}
+  <h1 class="page-title reveal">Học tập phổ thông</h1>
+  <p class="page-lead reveal">Các trường mình đã học, thành tích học sinh giỏi và điểm các kỳ thi, để phụ huynh và học sinh tham khảo khi chọn gia sư.</p>
+  {% include page-toc.html items="hoc-van:Học vấn|thanh-tich:Thành tích|ket-qua-thi:Kết quả thi|kinh-nghiem:Kinh nghiệm" %}
+</section>
+
+<section class="wrap section">
+  <div class="profile-card reveal">
+    {% include avatar.html %}
+    <dl class="facts">
+      <div><dt>Họ và tên</dt><dd>{{ p.name }}</dd></div>
+      <div><dt>Trường đang học</dt><dd>{{ p.education.first.school }}</dd></div>
+      <div><dt>Trung học phổ thông</dt><dd>THPT chuyên Lam Sơn, Thanh Hóa</dd></div>
+      <div><dt>Địa chỉ</dt><dd>{{ p.address }}</dd></div>
+      <div><dt>Liên hệ</dt><dd>{% if p.contact.phone %}{{ p.contact.phone }} · {% endif %}<a href="mailto:{{ p.contact.email }}">{{ p.contact.email }}</a></dd></div>
+    </dl>
+    {% include socials.html %}
+  </div>
+</section>
+
+<section class="wrap section">
+  {% include section-head.html id="hoc-van" icon="graduation-cap" title="Học vấn" %}
+  {% include education.html page="hoc-tap" %}
+</section>
+
+<section class="wrap section">
+  {% include section-head.html id="thanh-tich" icon="trophy" title="Thành tích" %}
+  {% include awards.html items=p.awards_school %}
+</section>
+
+<section class="wrap section">
+  {% include section-head.html id="ket-qua-thi" icon="file-text" title="Kết quả các kỳ thi" %}
+  <div class="table-card reveal">
+    <table class="data-table stack scores">
+      <colgroup><col class="c-year"><col class="c-name"><col class="c-score"><col class="c-detail"></colgroup>
+      <thead><tr><th>Năm</th><th>Kỳ thi</th><th class="score">Điểm</th><th>Điểm thành phần</th></tr></thead>
+      <tbody>
+        {%- for x in p.tests %}
+        <tr><td class="nowrap" data-label="Năm">{{ x.year }}</td><td class="cell-title" data-label="Kỳ thi">{{ x.name }}</td><td class="num score" data-label="Điểm"><strong>{{ x.score }}</strong></td><td data-label="Thành phần">{{ x.detail }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section">
+  {% include section-head.html id="kinh-nghiem" icon="user" title="Kinh nghiệm" %}
+  {%- assign tutor_exp = p.experience | where: "type", "gia-su" -%}
+  {% include experience.html items=tutor_exp %}
+</section>

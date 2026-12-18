@@ -7,9 +7,13 @@
   <meta name="theme-color" content="#120f1f" media="(prefers-color-scheme: dark)">
   <script>
     (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
       try {
         var t = localStorage.getItem('theme');
-        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+        if (t === 'dark' || t === 'light') d.dataset.theme = t;
+        // phần mở màn ở trang chủ chỉ chạy lần đầu trong mỗi phiên
+        if (sessionStorage.getItem('intro-seen')) d.classList.add('intro-seen');
       } catch (e) {}
     })();
   </script>
@@ -34,7 +38,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="{{ '/' | relative_url }}">
-        <span class="brand-mark">L</span><span class="brand-text">{{ site.title }}</span>
+        <span class="brand-mark">{{ site.brand | default: site.title | slice: 0 }}</span><span class="brand-text">{{ site.brand | default: site.title }}</span>
       </a>
       <nav class="nav" aria-label="Menu chính">
         {%- for item in site.nav -%}

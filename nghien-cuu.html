@@ -1,100 +1,14 @@
 ---
-layout: default
-title: Lý lịch học tập – nghiên cứu
+layout: null
 permalink: /nghien-cuu/
-description: Lý lịch học tập – nghiên cứu của Nguyễn Hoàng Long, phục vụ ứng tuyển phòng thí nghiệm và thực tập.
+sitemap: false
 ---
-{%- assign p = site.data.profile -%}
-{%- assign r = p.research -%}
-<section class="wrap page-hero">
-  <h1 class="page-title reveal">Lý lịch học tập – nghiên cứu</h1>
-  <p class="page-lead reveal">Định hướng chuyên môn, kinh nghiệm, dự án và kỹ năng, dành cho phòng thí nghiệm và đơn vị tuyển thực tập.</p>
-  {% include page-toc.html items="linh-vuc:Lĩnh vực|hoc-van:Học vấn|ngoai-ngu:Ngoại ngữ|kinh-nghiem:Kinh nghiệm|du-an:Dự án|ky-nang:Kỹ năng|thanh-tich:Thành tích" %}
-</section>
-
-<section class="wrap section">
-  <div class="profile-card reveal">
-    {% include avatar.html %}
-    <dl class="facts">
-      <div><dt>Họ và tên</dt><dd>{{ p.name }}</dd></div>
-      <div><dt>Ngành học</dt><dd>{{ p.education.first.degree }}{% if r.gpa and r.gpa != "" %} · GPA {{ r.gpa }}{% endif %}</dd></div>
-      <div><dt>Đơn vị</dt><dd>{{ p.affiliation.last.name }}</dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:{{ p.contact.email }}">{{ p.contact.email }}</a></dd></div>
-    </dl>
-    {% include socials.html labels=true academic=true %}
-  </div>
-</section>
-
-<section class="wrap section">
-  {% include section-head.html id="linh-vuc" icon="user" title="Lĩnh vực quan tâm" %}
-  <ul class="chips reveal">
-    {%- for it in p.interests %}
-    <li class="chip c{{ forloop.index0 | modulo: 4 }}">{{ it }}</li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section class="wrap section">
-  {% include section-head.html id="hoc-van" icon="graduation-cap" title="Học vấn" %}
-  {% include education.html %}
-</section>
-
-<section class="wrap section">
-  {% include section-head.html id="ngoai-ngu" icon="languages" title="Ngoại ngữ" %}
-  <ul class="plain-cards">
-    {%- for l in p.languages %}
-    <li class="reveal c1"><strong>{{ l.name }}</strong><span>{{ l.detail | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section class="wrap section">
-  {% include section-head.html id="kinh-nghiem" icon="file-text" title="Kinh nghiệm nghiên cứu và thực tập" %}
-  {% include experience.html items=r.experience %}
-</section>
-
-<section class="wrap section">
-  {% include section-head.html id="du-an" icon="github" title="Dự án" %}
-  {%- if r.projects and r.projects.size > 0 %}
-  <div class="course-grid">
-    {%- for pr in r.projects %}
-    <div class="reveal">
-      <article class="course-card c{{ forloop.index0 | modulo: 4 }}">
-        <{% if pr.url %}a href="{{ pr.url }}"{% else %}div{% endif %} class="course-link">
-          {%- if pr.period %}<span class="course-code">{{ pr.period }}</span>{% endif %}
-          <h3>{{ pr.title }}</h3>
-          <p>{{ pr.detail }}</p>
-        </{% if pr.url %}a{% else %}div{% endif %}>
-      </article>
-    </div>
-    {%- endfor %}
-  </div>
-  {%- else %}
-  <p class="empty-card reveal">Đang cập nhật.</p>
-  {%- endif %}
-</section>
-
-<section class="wrap section">
-  {% include section-head.html id="ky-nang" icon="tag" title="Kỹ năng" %}
-  {%- if r.skills and r.skills.size > 0 %}
-  <ul class="plain-cards">
-    {%- for s in r.skills %}<li class="reveal c{{ forloop.index0 | modulo: 4 }}"><strong>{{ s.group }}</strong><span>{{ s.items }}</span></li>{% endfor %}
-  </ul>
-  {%- else %}
-  <p class="empty-card reveal">Đang cập nhật.</p>
-  {%- endif %}
-</section>
-
-<section class="wrap section">
-  {% include section-head.html id="thanh-tich" icon="trophy" title="Thành tích" %}
-  {% include awards.html items=p.awards_university %}
-</section>
-
-{%- if r.publications and r.publications.size > 0 %}
-<section class="wrap section">
-  {% include section-head.html id="cong-bo" icon="file-text" title="Công bố khoa học" %}
-  <ol class="prose pubs">
-    {%- for pub in r.publications %}<li class="reveal">{{ pub | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}
-  </ol>
-</section>
-{%- endif %}
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Đã chuyển trang</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ '/hoc-tap/dai-hoc/' | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ '/hoc-tap/dai-hoc/' | relative_url }}">
+<p>Trang này đã chuyển tới <a href="{{ '/hoc-tap/dai-hoc/' | relative_url }}">Học tập đại học</a>.</p>
+</html>

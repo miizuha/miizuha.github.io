@@ -1,0 +1,11 @@
+{%- comment -%} Thẻ dẫn tới một trang ở phần "Xem thêm" của trang chủ {%- endcomment -%}
+    <div class="reveal">
+      <article class="course-card c{{ include.n | modulo: 4 }}">
+        <a href="{{ include.item.url | relative_url }}" class="course-link">
+          <span class="course-code">{{ include.item.audience }}</span>
+          <h3>{{ include.item.full_title | default: include.item.title }}</h3>
+          <p>{{ include.item.summary }}</p>
+          <span class="course-meta"><span></span><span class="course-go">Xem {% include icon.html name="arrow-right" %}</span></span>
+        </a>
+      </article>
+    </div>

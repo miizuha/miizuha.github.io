@@ -2,7 +2,11 @@
 layout: default
 ---
 <article class="wrap post">
-  <a class="back" href="{{ '/tai-lieu/' | relative_url }}">{% include icon.html name="arrow-left" %} Danh sách học phần</a>
+  {%- if page.semester %}
+  <a class="back" href="{{ '/tai-lieu/hoc-ky-' | append: page.semester | append: '/' | relative_url }}">{% include icon.html name="arrow-left" %} Học kỳ {{ page.semester }}</a>
+  {%- else %}
+  <a class="back" href="{{ '/tai-lieu/' | relative_url }}">{% include icon.html name="arrow-left" %} Tài liệu học phần</a>
+  {%- endif %}
   <header class="post-head">
     {%- if page.code %}<p class="course-code big">{{ page.code }}</p>{% endif %}
     <h1 class="page-title">{{ page.title }}</h1>
@@ -10,7 +14,7 @@ layout: default
       {%- if page.credits %}<div><dt>Số tín chỉ</dt><dd>{{ page.credits }}</dd></div>{% endif %}
       {%- if page.instructor %}<div><dt>Giảng viên</dt><dd>{{ page.instructor }}</dd></div>{% endif %}
       {%- if page.unit %}<div><dt>Đơn vị</dt><dd>{{ page.unit }}</dd></div>{% endif %}
-      <div><dt>Cập nhật</dt><dd>{{ page.last_modified_at | default: page.date | date: "%d/%m/%Y" }}</dd></div>
+      {%- if page.semester %}<div><dt>Học kỳ</dt><dd>Học kỳ {{ page.semester }}</dd></div>{% endif %}
     </dl>
   </header>
   <div class="prose">
@@ -19,11 +23,12 @@ layout: default
 </article>
 
 {%- assign others = site.posts | where_exp: "p", "p.url != page.url" -%}
+{%- if page.semester %}{% assign others = others | where: "semester", page.semester %}{% endif -%}
 {%- if others.size > 0 %}
 <section class="wrap section">
   <header class="section-head">
     <span class="section-no">{% include icon.html name="book-open" %}</span>
-    <h2>Học phần khác</h2>
+    <h2>{% if page.semester %}Cùng học kỳ {{ page.semester }}{% else %}Học phần khác{% endif %}</h2>
   </header>
   <div class="course-grid">
     {%- for post in others limit: 3 %}

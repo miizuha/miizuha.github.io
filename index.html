@@ -3,21 +3,21 @@ layout: default
 title: Giới thiệu
 ---
 {%- assign p = site.data.profile -%}
-<section class="hero wrap">
+<section class="hero wrap intro">
   <div class="hero-text">
-    <h1 class="hero-name reveal">
+    <h1 class="hero-name">
       <span class="hl">{{ p.name }}</span>
     </h1>
-    <p class="hero-role reveal">{{ p.position }}</p>
-    <p class="hero-tagline reveal">{{ p.affiliation.last.name }}</p>
-    <div class="hero-intro reveal">
+    <p class="hero-role">{{ p.position }}</p>
+    <p class="hero-tagline">{{ p.affiliation.last.name }}</p>
+    <div class="hero-intro">
       {%- for para in p.bio %}
       <p>{{ para | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
       {%- endfor %}
     </div>
-    <div class="reveal">{% include socials.html %}</div>
+    <div class="hero-socials">{% include socials.html %}</div>
   </div>
-  <div class="hero-visual reveal">
+  <div class="hero-visual">
     {% include avatar.html %}
     {%- for s in p.stickers limit: 3 %}
     <span class="sticker s{{ forloop.index }}">{{ s }}</span>
@@ -38,17 +38,16 @@ title: Giới thiệu
 <section class="wrap section">
   {% include section-head.html icon="arrow-up-right" title="Xem thêm" %}
   <div class="course-grid">
-    {%- for item in site.nav offset: 1 %}
-    <div class="reveal">
-      <article class="course-card c{{ forloop.index0 | modulo: 4 }}">
-        <a href="{{ item.url | relative_url }}" class="course-link">
-          <span class="course-code">{{ item.audience }}</span>
-          <h3>{{ item.full_title | default: item.title }}</h3>
-          <p>{{ item.summary }}</p>
-          <span class="course-meta"><span></span><span class="course-go">Xem {% include icon.html name="arrow-right" %}</span></span>
-        </a>
-      </article>
-    </div>
+    {%- assign n = 0 -%}
+    {%- for item in site.study_pages %}
+    {%- include home-card.html item=item n=n %}
+    {%- assign n = n | plus: 1 -%}
+    {%- endfor %}
+    {%- for item in site.nav %}
+    {%- if item.summary %}
+    {%- include home-card.html item=item n=n %}
+    {%- assign n = n | plus: 1 -%}
+    {%- endif %}
     {%- endfor %}
   </div>
 </section>

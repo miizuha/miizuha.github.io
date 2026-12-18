@@ -1,9 +1,22 @@
+{%- comment -%}
+  Thành tích dạng timeline, cùng kiểu với Học vấn.
+  Mỗi mục: year, name (tên kỳ thi, chữ đậm), result (kết quả, chữ nhỏ). Mục cũ chỉ có text vẫn hiện được.
+{%- endcomment -%}
 {%- if include.items and include.items.size > 0 %}
-<ul class="awards">
+<ol class="timeline awards-timeline">
   {%- for a in include.items %}
-  <li class="reveal c{{ forloop.index0 | modulo: 4 }}"><span class="award-year">{{ a.year }}</span><span>{{ a.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+  <li class="timeline-item reveal c{{ forloop.index0 | modulo: 4 }}">
+    <span class="timeline-period">{{ a.year }}</span>
+    <div class="timeline-card has-logo">
+      <span class="school-logo award-icon" aria-hidden="true">{% include icon.html name="trophy" %}</span>
+      <div class="school-text">
+        <h3>{{ a.name | default: a.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h3>
+        {%- if a.result %}<p class="award-result">{{ a.result }}</p>{% endif %}
+      </div>
+    </div>
+  </li>
   {%- endfor %}
-</ul>
+</ol>
 {%- else %}
 <p class="empty-card reveal">Đang cập nhật.</p>
 {%- endif %}

@@ -1,19 +1,71 @@
 (function () {
   var root = document.documentElement;
-  root.classList.add('js');
+  root.classList.add('js'); // đã gắn sớm trong <head>, giữ lại phòng khi thiếu
 
   /* ---- sáng / tối ---- */
   function isDark() {
     if (root.dataset.theme) return root.dataset.theme === 'dark';
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var toggle = document.querySelector('.theme-toggle');
   if (toggle) {
     toggle.addEventListener('click', function () {
       var next = isDark() ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch (e) {}
+      function apply() {
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      }
+      // màn mới loang thành vòng tròn từ chính nút bấm
+      if (!document.startViewTransition || reduced.matches) { apply(); return; }
+      var r = toggle.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add('vt-theme');
+      var vt = document.startViewTransition(apply);
+      vt.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(function () {});
+      vt.finished.catch(function () {}).then(function () { root.classList.remove('vt-theme'); });
     });
+  }
+
+  /* ---- phần mở màn trang chủ: đánh dấu đã xem trong phiên ---- */
+  if (document.querySelector('.intro')) {
+    try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+  }
+
+  /* ---- mục lục: tô mục đang đọc, vạch quét khi nhảy tới ---- */
+  var toc = document.querySelector('.page-toc');
+  if (toc) {
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    function setActive(id) {
+      links.forEach(function (a) { a.classList.toggle('is-active', a === byId[id]); });
+    }
+    if ('IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      heads.forEach(function (h) { spy.observe(h); });
+    }
+    function arrive(id) {
+      var h = document.getElementById(id);
+      if (!h) return;
+      h.classList.remove('arrive');
+      void h.offsetWidth; // chạy lại hiệu ứng khi bấm lại cùng mục
+      h.classList.add('arrive');
+      setActive(id);
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function () { arrive(a.getAttribute('href').slice(1)); });
+    });
+    if (location.hash) arrive(location.hash.slice(1));
   }
 
   /* ---- hiện dần khi cuộn ---- */

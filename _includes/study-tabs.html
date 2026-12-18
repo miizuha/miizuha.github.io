@@ -1,0 +1,10 @@
+{%- comment -%} Chuyển giữa hai trang con của mục Học tập. Dùng: {% include study-tabs.html current="pho-thong" %} {%- endcomment -%}
+<nav class="study-tabs reveal" aria-label="Trang con mục Học tập">
+  <a class="study-tabs-home" href="{{ '/hoc-tap/' | relative_url }}">Học tập</a>
+  <span class="study-tabs-sep" aria-hidden="true">/</span>
+  <span class="study-tabs-group">
+    {%- for t in site.study_pages %}
+    <a class="study-tab c{{ forloop.index0 | modulo: 4 }}{% if t.id == include.current %} is-current{% endif %}" href="{{ t.url | relative_url }}"{% if t.id == include.current %} aria-current="page"{% endif %}>{{ t.title }}</a>
+    {%- endfor %}
+  </span>
+</nav>

@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- comment -%} Trang một học kỳ: liệt kê học phần có semester trùng với page.semester {%- endcomment -%}
+{%- assign hk = page.semester | append: "" -%}
+{%- assign courses = "" | split: "" -%}
+{%- for post in site.posts %}{% assign ps = post.semester | append: "" %}{% if ps == hk %}{% assign courses = courses | push: post %}{% endif %}{% endfor -%}
+{%- assign courses = courses | sort: "code" -%}
+<section class="wrap page-hero">
+  <a class="back reveal" href="{{ '/tai-lieu/' | relative_url }}">{% include icon.html name="arrow-left" %} Tài liệu học phần</a>
+  <h1 class="page-title reveal">Học kỳ {{ page.semester }}</h1>
+  <p class="page-lead reveal">{{ courses.size }} học phần. Bấm vào từng học phần để xem bài giảng, bài tập, đề thi và giáo trình.</p>
+</section>
+
+<section class="wrap section">
+  {%- if courses.size > 3 %}
+  <div class="toolbar reveal">
+    <label class="search">
+      {% include icon.html name="search" %}
+      <input type="search" id="course-search" placeholder="Tìm theo tên, mã học phần, giảng viên..." aria-label="Tìm học phần">
+    </label>
+  </div>
+  {%- endif %}
+  <div class="course-grid" id="course-list">
+    {%- for post in courses %}
+    <div class="reveal" data-search="{{ post.title | downcase | escape }} {{ post.code | downcase | escape }} {{ post.instructor | downcase | escape }}">{% include course-card.html post=post color=forloop.index0 %}</div>
+    {%- endfor %}
+  </div>
+  <p class="empty" id="no-result" hidden>Không có học phần nào khớp.</p>
+</section>
