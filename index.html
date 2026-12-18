@@ -1,28 +1,19 @@
 ---
 layout: default
-title: Trang chủ
+title: Giới thiệu
 ---
 {%- assign p = site.data.profile -%}
 <section class="hero wrap">
   <div class="hero-text">
-    <p class="eyebrow reveal"><span class="wave">👋</span> Xin chào, mình là</p>
+    <p class="eyebrow reveal">{{ p.position }}</p>
     <h1 class="hero-name reveal">
       <span class="hl">{{ p.name }}</span>
     </h1>
-    <p class="hero-tagline reveal">{{ site.tagline }}</p>
+    <p class="hero-tagline reveal">{{ p.affiliation.last.name }}</p>
     <div class="hero-intro reveal">
-      {%- for para in p.intro %}
+      {%- for para in p.bio %}
       <p>{{ para | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
       {%- endfor %}
-    </div>
-    <ul class="chips reveal" aria-label="Đang quan tâm">
-      {%- for it in p.interests %}
-      <li class="chip c{{ forloop.index0 | modulo: 4 }}">{{ it }}</li>
-      {%- endfor %}
-    </ul>
-    <div class="hero-actions reveal">
-      <a class="btn btn-primary" href="{{ '/portfolio/' | relative_url }}">Xem portfolio {% include icon.html name="arrow-right" %}</a>
-      <a class="btn btn-ghost" href="{{ '/tai-lieu/' | relative_url }}">{% include icon.html name="book-open" %} Kho tài liệu</a>
     </div>
     <div class="reveal">{% include socials.html %}</div>
   </div>
@@ -35,45 +26,29 @@ title: Trang chủ
 </section>
 
 <section class="wrap section">
-  <header class="section-head reveal">
-    <span class="section-no">01</span>
-    <h2>Hành trình học tập</h2>
-  </header>
-  <ol class="timeline">
-    {%- for e in p.education %}
-    <li class="timeline-item reveal c{{ forloop.index0 | modulo: 4 }}">
-      <span class="timeline-period">{{ e.period }}</span>
-      <div class="timeline-card">
-        <h3>{% if e.url %}<a href="{{ e.url }}">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}</h3>
-        <p>{{ e.detail }}</p>
-      </div>
-    </li>
-    {%- endfor %}
-  </ol>
+  {% include section-head.html no="01" title="Học vấn" %}
+  {% include education.html no_detail=true %}
 </section>
 
 <section class="wrap section">
-  <header class="section-head reveal">
-    <span class="section-no">02</span>
-    <h2>Thành tích nổi bật</h2>
-  </header>
-  <div class="stats">
-    {%- for h in p.highlights %}
-    <div class="stat reveal c{{ forloop.index0 | modulo: 4 }}"><strong>{{ h.value }}</strong><span>{{ h.label }}</span></div>
-    {%- endfor %}
-  </div>
-  <p class="more reveal"><a href="{{ '/portfolio/' | relative_url }}">Xem toàn bộ thành tích {% include icon.html name="arrow-right" %}</a></p>
+  {% include section-head.html no="02" title="Kinh nghiệm" %}
+  {% include experience.html items=p.experience %}
 </section>
 
 <section class="wrap section">
-  <header class="section-head reveal">
-    <span class="section-no">03</span>
-    <h2>Tài liệu mới</h2>
-  </header>
+  {% include section-head.html no="03" title="Xem thêm" %}
   <div class="course-grid">
-    {%- for post in site.posts limit: 3 %}
-    <div class="reveal">{% include course-card.html post=post color=forloop.index0 %}</div>
+    {%- for item in site.nav offset: 1 %}
+    <div class="reveal">
+      <article class="course-card c{{ forloop.index0 | modulo: 4 }}">
+        <a href="{{ item.url | relative_url }}" class="course-link">
+          <span class="course-code">{{ item.audience }}</span>
+          <h3>{{ item.full_title | default: item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <span class="course-meta"><span></span><span class="course-go">Xem {% include icon.html name="arrow-right" %}</span></span>
+        </a>
+      </article>
+    </div>
     {%- endfor %}
   </div>
-  <p class="more reveal"><a href="{{ '/tai-lieu/' | relative_url }}">Tất cả tài liệu {% include icon.html name="arrow-right" %}</a></p>
 </section>

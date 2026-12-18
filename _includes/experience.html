@@ -1,0 +1,16 @@
+{%- comment -%} Dùng: {% include experience.html items=... %} {%- endcomment -%}
+{%- if include.items and include.items.size > 0 %}
+<ol class="timeline">
+  {%- for e in include.items %}
+  <li class="timeline-item reveal c{{ forloop.index0 | plus: 1 | modulo: 4 }}">
+    <span class="timeline-period">{{ e.period }}</span>
+    <div class="timeline-card">
+      <h3>{{ e.title }}</h3>
+      <p>{% if e.org %}{{ e.org }}{% endif %}{% if e.org and e.detail %} · {% endif %}{{ e.detail | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+{%- else %}
+<p class="empty-card reveal">Đang cập nhật.</p>
+{%- endif %}

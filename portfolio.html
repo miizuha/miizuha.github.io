@@ -1,79 +1,14 @@
 ---
-layout: default
-title: Portfolio
+layout: null
 permalink: /portfolio/
-description: Thông tin cá nhân, học vấn, ngoại ngữ và thành tích của Nguyễn Hoàng Long.
+sitemap: false
 ---
-{%- assign p = site.data.profile -%}
-<section class="wrap page-hero">
-  <p class="eyebrow reveal">Portfolio</p>
-  <h1 class="page-title reveal">Bonjour! <span class="wave">✌️</span></h1>
-  <p class="page-lead reveal">Một chút về mình: học ở đâu, làm được gì và đang hướng tới điều gì.</p>
-</section>
-
-<section class="wrap section">
-  <div class="profile-card reveal">
-    {% include avatar.html %}
-    <dl class="facts">
-      {%- for f in p.personal %}
-      <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
-      {%- endfor %}
-    </dl>
-    {% include socials.html labels=true %}
-  </div>
-</section>
-
-<section class="wrap section">
-  <header class="section-head reveal">
-    <span class="section-no">{% include icon.html name="graduation-cap" %}</span>
-    <h2>Học vấn</h2>
-  </header>
-  <ol class="timeline">
-    {%- for e in p.education %}
-    <li class="timeline-item reveal c{{ forloop.index0 | modulo: 4 }}">
-      <span class="timeline-period">{{ e.period }}</span>
-      <div class="timeline-card">
-        <h3>{% if e.url %}<a href="{{ e.url }}">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}</h3>
-        <p>{{ e.detail }}</p>
-      </div>
-    </li>
-    {%- endfor %}
-  </ol>
-</section>
-
-<section class="wrap section">
-  <header class="section-head reveal">
-    <span class="section-no">{% include icon.html name="languages" %}</span>
-    <h2>Ngoại ngữ</h2>
-  </header>
-  <ul class="plain-cards">
-    {%- for l in p.languages %}
-    <li class="reveal c1"><strong>{{ l.name }}</strong><span>{{ l.detail | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section class="wrap section">
-  <header class="section-head reveal">
-    <span class="section-no">{% include icon.html name="trophy" %}</span>
-    <h2>Thành tích</h2>
-  </header>
-
-  <h3 class="sub-head reveal">Đại học</h3>
-  {%- if p.achievements_university and p.achievements_university.size > 0 %}
-  <ul class="awards">
-    {%- for a in p.achievements_university %}
-    <li class="reveal c{{ forloop.index0 | modulo: 4 }}"><span class="award-year">{{ a.year }}</span><span>{{ a.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
-    {%- endfor %}
-  </ul>
-  {%- else %}
-  <p class="empty reveal">Đang cập nhật… ⏳</p>
-  {%- endif %}
-
-  <h3 class="sub-head reveal">Phổ thông</h3>
-  <ul class="awards">
-    {%- for a in p.achievements_school %}
-    <li class="reveal c{{ forloop.index0 | modulo: 4 }}"><span class="award-year">{{ a.year }}</span><span>{{ a.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
-    {%- endfor %}
-  </ul>
-</section>
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Đã chuyển trang</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ '/hoc-tap/' | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ '/hoc-tap/' | relative_url }}">
+<p>Trang này đã chuyển tới <a href="{{ '/hoc-tap/' | relative_url }}">Lý lịch học tập phổ thông</a>.</p>
+</html>

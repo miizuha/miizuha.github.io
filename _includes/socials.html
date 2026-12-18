@@ -1,9 +1,15 @@
+{%- comment -%} Dùng: {% include socials.html %} (biểu tượng) hoặc {% include socials.html labels=true %} (có chữ) {%- endcomment -%}
 {%- assign c = site.data.profile.contact -%}
-<ul class="socials{% if include.labels %} socials-labeled{% endif %}">
-  {%- if c.email %}<li><a href="mailto:{{ c.email }}" aria-label="Email">{% include icon.html name="mail" %}{% if include.labels %}<span>Email</span>{% endif %}</a></li>{% endif -%}
-  {%- if c.github %}<li><a href="{{ c.github }}" aria-label="GitHub">{% include icon.html name="github" %}{% if include.labels %}<span>GitHub</span>{% endif %}</a></li>{% endif -%}
-  {%- if c.linkedin %}<li><a href="{{ c.linkedin }}" aria-label="LinkedIn">{% include icon.html name="linkedin" %}{% if include.labels %}<span>LinkedIn</span>{% endif %}</a></li>{% endif -%}
-  {%- if c.facebook %}<li><a href="{{ c.facebook }}" aria-label="Facebook">{% include icon.html name="facebook" %}{% if include.labels %}<span>Facebook</span>{% endif %}</a></li>{% endif -%}
-  {%- if c.instagram %}<li><a href="{{ c.instagram }}" aria-label="Instagram">{% include icon.html name="instagram" %}{% if include.labels %}<span>Instagram</span>{% endif %}</a></li>{% endif -%}
-  {%- if c.threads %}<li><a href="{{ c.threads }}" aria-label="Threads">{% include icon.html name="threads" %}{% if include.labels %}<span>Threads</span>{% endif %}</a></li>{% endif -%}
+{%- assign L = include.labels -%}
+<ul class="socials{% if L %} socials-labeled{% endif %}">
+  {%- if c.email %}<li><a href="mailto:{{ c.email }}" aria-label="Email">{% include icon.html name="mail" %}{% if L %}<span>{{ c.email }}</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.github %}<li><a href="{{ c.github }}" aria-label="GitHub">{% include icon.html name="github" %}{% if L %}<span>GitHub</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.linkedin %}<li><a href="{{ c.linkedin }}" aria-label="LinkedIn">{% include icon.html name="linkedin" %}{% if L %}<span>LinkedIn</span>{% endif %}</a></li>{% endif -%}
+  {%- unless include.academic -%}
+  {%- if c.facebook %}<li><a href="{{ c.facebook }}" aria-label="Facebook">{% include icon.html name="facebook" %}{% if L %}<span>Facebook</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.instagram %}<li><a href="{{ c.instagram }}" aria-label="Instagram">{% include icon.html name="instagram" %}{% if L %}<span>Instagram</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.threads %}<li><a href="{{ c.threads }}" aria-label="Threads">{% include icon.html name="threads" %}{% if L %}<span>Threads</span>{% endif %}</a></li>{% endif -%}
+  {%- endunless -%}
+  {%- if c.orcid %}<li><a href="{{ c.orcid }}" aria-label="ORCID">{% include icon.html name="user" %}{% if L %}<span>ORCID</span>{% endif %}</a></li>{% endif -%}
+  {%- if c.scholar %}<li><a href="{{ c.scholar }}" aria-label="Google Scholar">{% include icon.html name="graduation-cap" %}{% if L %}<span>Google Scholar</span>{% endif %}</a></li>{% endif -%}
 </ul>

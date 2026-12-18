@@ -3,14 +3,14 @@
 #  Thông tin cá nhân, học vấn, thành tích nằm trong _data/profile.yml
 # ------------------------------------------------------------
 
-title: The Miz
+title: Nguyễn Hoàng Long
 author: Nguyễn Hoàng Long
 # Dòng phụ dưới tên ở trang chủ
-tagline: Sinh viên Khoa học Dữ liệu @ UET - VNU
+tagline: Sinh viên Khoa học Dữ liệu, Trường Đại học Công nghệ, ĐHQGHN
 # Mô tả dùng cho SEO và khi chia sẻ link
 description: >-
-  Portfolio và kho tài liệu môn học của Nguyễn Hoàng Long (Miz),
-  sinh viên Khoa học Dữ liệu, Trường Đại học Công nghệ - ĐHQGHN.
+  Trang cá nhân của Nguyễn Hoàng Long, sinh viên ngành Khoa học Dữ liệu,
+  Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội: lý lịch học tập và tài liệu học phần.
 
 lang: vi
 timezone: Asia/Ho_Chi_Minh
@@ -23,13 +23,25 @@ baseurl: ""
 avatar: ""
 
 # Menu trên cùng
+#  title: chữ trên menu; full_title, audience, summary: thẻ "Xem thêm" ở trang chủ
 nav:
-  - title: Trang chủ
+  - title: Giới thiệu
     url: /
-  - title: Portfolio
-    url: /portfolio/
+  - title: Học tập phổ thông
+    full_title: Lý lịch học tập phổ thông
+    url: /hoc-tap/
+    audience: Dành cho phụ huynh, học sinh
+    summary: Thành tích học sinh giỏi, kết quả các kỳ thi và môn nhận dạy, phục vụ công việc gia sư.
+  - title: Nghiên cứu
+    full_title: Lý lịch học tập – nghiên cứu
+    url: /nghien-cuu/
+    audience: Dành cho lab, nhà tuyển dụng
+    summary: Lĩnh vực quan tâm, kinh nghiệm, dự án, kỹ năng và thành tích, phục vụ ứng tuyển lab và thực tập.
   - title: Tài liệu
+    full_title: Tài liệu học phần
     url: /tai-lieu/
+    audience: Dành cho sinh viên
+    summary: Bài giảng, bài tập, đề thi và giáo trình tham khảo các học phần tại Trường Đại học Công nghệ.
 
 permalink: /posts/:title/
 

@@ -1,18 +1,17 @@
 ---
 layout: default
 ---
-{%- assign parts = page.title | split: " - " -%}
 <article class="wrap post">
-  <a class="back" href="{{ '/tai-lieu/' | relative_url }}">{% include icon.html name="arrow-left" %} Tất cả tài liệu</a>
+  <a class="back" href="{{ '/tai-lieu/' | relative_url }}">{% include icon.html name="arrow-left" %} Danh sách học phần</a>
   <header class="post-head">
-    {%- if parts.size > 1 %}<p class="course-code big">{{ parts.last }}</p>{% endif %}
-    <h1 class="page-title">{{ parts.first }}</h1>
-    <p class="post-meta">
-      <span>{% include icon.html name="calendar" %}{{ page.date | date: "%d/%m/%Y" }}</span>
-      {%- for t in page.tags %}
-      <span class="chip c{{ forloop.index0 | modulo: 4 }}">{{ t }}</span>
-      {%- endfor %}
-    </p>
+    {%- if page.code %}<p class="course-code big">{{ page.code }}</p>{% endif %}
+    <h1 class="page-title">{{ page.title }}</h1>
+    <dl class="facts meta-facts">
+      {%- if page.credits %}<div><dt>Số tín chỉ</dt><dd>{{ page.credits }}</dd></div>{% endif %}
+      {%- if page.instructor %}<div><dt>Giảng viên</dt><dd>{{ page.instructor }}</dd></div>{% endif %}
+      {%- if page.unit %}<div><dt>Đơn vị</dt><dd>{{ page.unit }}</dd></div>{% endif %}
+      <div><dt>Cập nhật</dt><dd>{{ page.last_modified_at | default: page.date | date: "%d/%m/%Y" }}</dd></div>
+    </dl>
   </header>
   <div class="prose">
     {{ content }}
@@ -24,7 +23,7 @@ layout: default
 <section class="wrap section">
   <header class="section-head">
     <span class="section-no">{% include icon.html name="book-open" %}</span>
-    <h2>Môn khác</h2>
+    <h2>Học phần khác</h2>
   </header>
   <div class="course-grid">
     {%- for post in others limit: 3 %}

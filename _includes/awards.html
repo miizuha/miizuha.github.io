@@ -1,0 +1,9 @@
+{%- if include.items and include.items.size > 0 %}
+<ul class="awards">
+  {%- for a in include.items %}
+  <li class="reveal c{{ forloop.index0 | modulo: 4 }}"><span class="award-year">{{ a.year }}</span><span>{{ a.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty-card reveal">Đang cập nhật.</p>
+{%- endif %}

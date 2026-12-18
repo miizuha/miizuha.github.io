@@ -1,26 +1,33 @@
 ---
 layout: default
-title: Tài liệu
+title: Học phần
 permalink: /tai-lieu/
-description: Bài giảng, bài tập và đề thi các môn học tại Trường Đại học Công nghệ - ĐHQGHN.
+description: Bài giảng, bài tập, đề thi và giáo trình tham khảo của các học phần tại Trường Đại học Công nghệ, ĐHQGHN.
 ---
 <section class="wrap page-hero">
-  <p class="eyebrow reveal">Kho tài liệu</p>
-  <h1 class="page-title reveal">Tài liệu môn học <span class="wave">📚</span></h1>
-  <p class="page-lead reveal">Bài giảng, bài tập và đề thi mình gom lại trong quá trình học ở UET. Dùng thoải mái, nhớ học chăm nha!</p>
+  <p class="eyebrow reveal">Học phần</p>
+  <h1 class="page-title reveal">Tài liệu học phần</h1>
+  <p class="page-lead reveal">Bài giảng, bài tập, đề thi và giáo trình tham khảo của các học phần tôi đã học tại Trường Đại học Công nghệ, ĐHQGHN.</p>
 </section>
 
 <section class="wrap section">
   <div class="toolbar reveal">
     <label class="search">
       {% include icon.html name="search" %}
-      <input type="search" id="course-search" placeholder="Tìm môn, mã môn..." aria-label="Tìm tài liệu">
+      <input type="search" id="course-search" placeholder="Tìm theo tên, mã học phần, giảng viên..." aria-label="Tìm học phần">
     </label>
   </div>
   <div class="course-grid" id="course-list">
     {%- for post in site.posts %}
-    <div class="reveal" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase | escape }}">{% include course-card.html post=post color=forloop.index0 %}</div>
+    <div class="reveal" data-search="{{ post.title | downcase | escape }} {{ post.code | downcase | escape }} {{ post.instructor | downcase | escape }}">{% include course-card.html post=post color=forloop.index0 %}</div>
     {%- endfor %}
   </div>
-  <p class="empty" id="no-result" hidden>Không tìm thấy môn nào khớp 🥲</p>
+  <p class="empty" id="no-result" hidden>Không có học phần nào khớp.</p>
+</section>
+
+<section class="wrap section">
+  <div class="note-card reveal">
+    <h2>Lưu ý</h2>
+    <p>Bài giảng và đề thi thuộc bản quyền của giảng viên và Trường Đại học Công nghệ; tài liệu được chia sẻ lại chỉ nhằm mục đích học tập. Giáo trình tiếng Anh được trích dẫn theo chuẩn APA (ấn bản thứ 7). Nếu phát hiện sai sót hoặc liên kết hỏng, vui lòng liên hệ qua <a href="mailto:{{ site.data.profile.contact.email }}">email</a>.</p>
+  </div>
 </section>

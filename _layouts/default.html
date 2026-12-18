@@ -34,7 +34,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="{{ '/' | relative_url }}">
-        <span class="brand-mark">M</span><span class="brand-text">{{ site.title }}</span>
+        <span class="brand-mark">L</span><span class="brand-text">{{ site.title }}</span>
       </a>
       <nav class="nav" aria-label="Menu chính">
         {%- for item in site.nav -%}
@@ -59,7 +59,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <p>© {{ site.time | date: '%Y' }} {{ site.author }} · Made with ♥ ở Hà Nội</p>
+      <p>© {{ site.time | date: '%Y' }} {{ site.author }} · Cập nhật lần cuối {{ site.time | date: '%d/%m/%Y' }}</p>
       {% include socials.html %}
     </div>
   </footer>

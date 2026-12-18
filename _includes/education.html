@@ -1,0 +1,19 @@
+{%- comment -%}
+  Dùng: {% include education.html %}
+  page="hoc-tap": hiện thêm các mục có only: hoc-tap (ví dụ THCS)
+  no_detail=true: ẩn dòng chi tiết (ví dụ tên viện)
+{%- endcomment -%}
+<ol class="timeline">
+  {%- assign i = 0 -%}
+  {%- for e in site.data.profile.education %}
+  {%- if e.only and e.only != include.page %}{% continue %}{% endif %}
+  <li class="timeline-item reveal c{{ i | modulo: 4 }}">
+    <span class="timeline-period">{{ e.period }}</span>
+    <div class="timeline-card">
+      <h3>{% if e.url %}<a href="{{ e.url }}">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}</h3>
+      <p>{{ e.degree }}{% if e.detail and include.no_detail != true %} · {{ e.detail }}{% endif %}</p>
+    </div>
+  </li>
+  {%- assign i = i | plus: 1 -%}
+  {%- endfor %}
+</ol>
