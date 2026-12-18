@@ -37,19 +37,19 @@
 [data-theme="dark"] {
   --bg: #120f1f;
   --bg-soft: #1b1630;
-  --surface: rgba(32, 26, 54, 0.72);
-  --surface-solid: #201a36;
+  --surface: rgba(40, 33, 68, 0.86);
+  --surface-solid: #262042;
   --text: #f4efff;
-  --muted: #b3a9cc;
-  --line: rgba(244, 239, 255, 0.12);
-  --c0: #a78bfa;
-  --c1: #f472b6;
-  --c2: #fb923c;
-  --c3: #2dd4bf;
-  --c0-soft: rgba(167, 139, 250, 0.16);
-  --c1-soft: rgba(244, 114, 182, 0.16);
-  --c2-soft: rgba(251, 146, 60, 0.16);
-  --c3-soft: rgba(45, 212, 191, 0.16);
+  --muted: #c8bfe0;
+  --line: rgba(244, 239, 255, 0.22);
+  --c0: #b9a4ff;
+  --c1: #f78fc8;
+  --c2: #ffa45c;
+  --c3: #4fe3cf;
+  --c0-soft: rgba(185, 164, 255, 0.24);
+  --c1-soft: rgba(247, 143, 200, 0.24);
+  --c2-soft: rgba(255, 164, 92, 0.24);
+  --c3-soft: rgba(79, 227, 207, 0.24);
   --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
   --shadow-pop: 6px 6px 0 var(--c0);
   color-scheme: dark;
@@ -59,19 +59,19 @@
   :root:not([data-theme="light"]) {
     --bg: #120f1f;
     --bg-soft: #1b1630;
-    --surface: rgba(32, 26, 54, 0.72);
-    --surface-solid: #201a36;
+    --surface: rgba(40, 33, 68, 0.86);
+    --surface-solid: #262042;
     --text: #f4efff;
-    --muted: #b3a9cc;
-    --line: rgba(244, 239, 255, 0.12);
-    --c0: #a78bfa;
-    --c1: #f472b6;
-    --c2: #fb923c;
-    --c3: #2dd4bf;
-    --c0-soft: rgba(167, 139, 250, 0.16);
-    --c1-soft: rgba(244, 114, 182, 0.16);
-    --c2-soft: rgba(251, 146, 60, 0.16);
-    --c3-soft: rgba(45, 212, 191, 0.16);
+    --muted: #c8bfe0;
+    --line: rgba(244, 239, 255, 0.22);
+    --c0: #b9a4ff;
+    --c1: #f78fc8;
+    --c2: #ffa45c;
+    --c3: #4fe3cf;
+    --c0-soft: rgba(185, 164, 255, 0.24);
+    --c1-soft: rgba(247, 143, 200, 0.24);
+    --c2-soft: rgba(255, 164, 92, 0.24);
+    --c3-soft: rgba(79, 227, 207, 0.24);
     --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
     --shadow-pop: 6px 6px 0 var(--c0);
     color-scheme: dark;
@@ -739,6 +739,18 @@ main { view-transition-name: page; }
   color: var(--accent); background: var(--accent-soft); padding: 1px 8px; border-radius: 6px;
 }
 .page-hero .back { display: inline-flex; margin-bottom: 14px; }
+
+/* ---------- nền tối: tách thẻ khỏi nền rõ hơn ---------- */
+[data-theme="dark"] .timeline-card, [data-theme="dark"] .course-card, [data-theme="dark"] .table-card { border-color: color-mix(in srgb, var(--accent, var(--c0)) 38%, transparent); }
+[data-theme="dark"] .timeline-period { color: #fff; background: color-mix(in srgb, var(--accent) 42%, transparent); }
+[data-theme="dark"] .school-logo:not(.has-img) { background: color-mix(in srgb, var(--accent) 30%, var(--surface-solid)); color: #fff; }
+[data-theme="dark"] .study-tabs-sep { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .timeline-card, :root:not([data-theme="light"]) .course-card, :root:not([data-theme="light"]) .table-card { border-color: color-mix(in srgb, var(--accent, var(--c0)) 38%, transparent); }
+  :root:not([data-theme="light"]) .timeline-period { color: #fff; background: color-mix(in srgb, var(--accent) 42%, transparent); }
+  :root:not([data-theme="light"]) .school-logo:not(.has-img) { background: color-mix(in srgb, var(--accent) 30%, var(--surface-solid)); color: #fff; }
+  :root:not([data-theme="light"]) .study-tabs-sep { color: var(--muted); }
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {

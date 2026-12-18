@@ -78,13 +78,13 @@ languages:
 # Thành tích: name là tên kỳ thi (chữ đậm), result là kết quả (chữ nhỏ bên dưới)
 awards_school:
   - year: "2024"
-    name: Kỳ thi chọn học sinh giỏi cấp tỉnh môn Tin học bậc THPT, tỉnh Thanh Hóa
+    name: Kỳ thi chọn học sinh giỏi cấp tỉnh môn Tin học, tỉnh Thanh Hóa
     result: Giải Nhì
   - year: "2022"
     name: Kỳ thi tuyển sinh lớp chuyên Tin học, THPT chuyên Lam Sơn
     result: Xếp thứ 3/36
   - year: "2021"
-    name: Kỳ thi chọn học sinh giỏi cấp tỉnh môn Toán bậc THCS, tỉnh Thanh Hóa
+    name: Kỳ thi chọn học sinh giỏi cấp tỉnh môn Toán, tỉnh Thanh Hóa
     result: Giải Nhì
 
 tests:
