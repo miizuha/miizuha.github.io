@@ -157,6 +157,9 @@ p { margin: 0 0 1em; }
 .nav a:hover { color: var(--text); background: var(--line); }
 .nav a.active { color: #fff; background: var(--text); }
 [data-theme="dark"] .nav a.active { color: var(--bg); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nav a.active { color: var(--bg); }
+}
 .theme-toggle {
   margin-left: 6px; width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid var(--line); background: var(--surface); color: var(--text);
