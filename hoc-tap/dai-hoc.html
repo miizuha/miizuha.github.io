@@ -67,7 +67,7 @@ description: Quá trình học tập đại học của Nguyễn Hoàng Long, d�
 <section class="wrap section">
   {% include section-head.html id="du-an" icon="github" title="Dự án" %}
   {%- if r.projects and r.projects.size > 0 %}
-  <div class="course-grid">
+  <div class="course-grid project-list">
     {%- for pr in r.projects %}
     <div class="reveal">
       <article class="course-card c{{ forloop.index0 | modulo: 4 }}">
