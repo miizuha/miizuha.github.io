@@ -74,7 +74,8 @@ description: Quá trình học tập đại học của Nguyễn Hoàng Long, d�
         <{% if pr.url %}a href="{{ pr.url }}"{% else %}div{% endif %} class="course-link">
           {%- if pr.period %}<span class="course-code">{{ pr.period }}</span>{% endif %}
           <h3>{{ pr.title }}</h3>
-          <p>{{ pr.detail }}</p>
+          {%- if pr.detail %}<p>{{ pr.detail }}</p>{% endif %}
+          {%- if pr.url %}<span class="course-meta"><span>{% if pr.url contains "github.com" %}GitHub{% else %}Liên kết{% endif %}</span><span class="course-go">Xem {% include icon.html name="arrow-up-right" %}</span></span>{% endif %}
         </{% if pr.url %}a{% else %}div{% endif %}>
       </article>
     </div>

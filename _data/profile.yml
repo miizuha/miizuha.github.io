@@ -118,7 +118,9 @@ research:
   #    period: 2026
   #    detail: Mô tả ngắn, công nghệ sử dụng
   #    url: https://github.com/...
-  projects: []
+  projects:
+    - title: Phân tích dữ liệu thị trường lưu trú Airbnb ở Lisbon
+      url: https://github.com/miizuha/airbnb-lisbon
   # Kỹ năng. Mẫu:
   #  - group: Lập trình
   #    items: C++, Python
