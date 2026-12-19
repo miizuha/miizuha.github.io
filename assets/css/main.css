@@ -343,6 +343,9 @@ p { margin: 0 0 1em; }
 .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 .course-grid > div { display: flex; }
 .course-grid.project-list { grid-template-columns: 1fr; }
+.project-list .course-link { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 24px 24px 18px; }
+.project-list .course-card h3 { margin: 0; }
+.project-list .course-meta { flex: none; }
 .course-card {
   flex: 1; position: relative; border-radius: var(--radius); background: var(--surface);
   border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden;
